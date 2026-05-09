@@ -111,6 +111,9 @@ const ProgrammeCurriculumRoutes = lazy(
 );
 
 const CourseManagementPage = lazy(() => import("./Modules/CourseManagement"));
+const AuditAccountPage = lazy(
+  () => import("./Modules/AuditAccount/CreateRequest"),
+);
 
 const theme = createTheme({
   breakpoints: { xs: "30em", sm: "48em", md: "64em", lg: "74em", xl: "90em" },
@@ -502,6 +505,17 @@ export default function App() {
             <Layout>
               <Suspense fallback={<div>Loading .... </div>}>
                 <FacultyProfessionalProfile />
+              </Suspense>
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/internal-audit/create"
+          element={
+            <Layout>
+              <Suspense fallback={<div>Loading .... </div>}>
+                <AuditAccountPage />
               </Suspense>
             </Layout>
           }
